@@ -26,7 +26,7 @@ const Home = () => {
   return (
     <div>
 
-      <BestSellerPopup variant="image" imageSrc="images/popup/GlastonFrankfurtPopup.jpg" />
+      <BestSellerPopup variant="image" imageSrc="images/popup/GlastonFrankfurtPopup2027.png" />
 
       <SEO
         title="Glastonbury Publications | Building Successful Author Brands"
