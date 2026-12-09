@@ -251,6 +251,7 @@ export default function HeroSection({
   linkUrl = "https://www.example.com",
   // eslint-disable-next-line no-unused-vars
   listItems = [],
+  showAuthorBadge = true,
 }) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isAuthorPopupOpen, setIsAuthorPopupOpen] = useState(false);
@@ -266,8 +267,8 @@ export default function HeroSection({
 
   return (
     <>
-      {/* Floating badge */}
-      <FloatingAuthorBadge onClick={openAuthorPopup} />
+      {/* Floating badge — pass showAuthorBadge={false} to hide it on a page */}
+      {showAuthorBadge && <FloatingAuthorBadge onClick={openAuthorPopup} />}
 
       <section
         id="hero-section"
@@ -341,7 +342,7 @@ export default function HeroSection({
         {/* Right Section */}
         <div className="flex-1 min-w-0 pb-20">
           <Animations />
-          <Heroform/>
+          <Heroform />
         </div>
 
         <Popup isOpen={isPopupOpen} closePopup={closePopup} />
@@ -363,4 +364,5 @@ HeroSection.propTypes = {
   linkText: PropTypes.string,
   linkUrl: PropTypes.string,
   listItems: PropTypes.array,
+  showAuthorBadge: PropTypes.bool,
 };

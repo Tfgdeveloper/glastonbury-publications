@@ -30,6 +30,8 @@ import Draft2Digital from "./Pages/Landing/Draft2Digital";
 import IngramSpark from "./Pages/Landing/IngramSpark";
 import Thankyou from "./Pages/Landing/Thanyou";
 import Childs from "./Pages/Landing/Childs";
+import PublishingAbook from "./Pages/Landing/publishing-a-book";
+import AbookPublishing from "./Pages/Landing/book-publishing";
 
 // Marketing Sub-Pages
 import OnlineBookAdvertising from "./Pages/Onlinebookadvertising";
@@ -125,6 +127,10 @@ function App() {
         <Route path="/times-square-book-announcement" element={<TimesSquareBookAnnouncement />} />
         <Route path="/become-amazon-bestselling-author" element={<BecomeAmazonBestseller />} />
         <Route path="/become-barnes-noble-bestselling-author" element={<BecomeBarnesNobleBestseller />} />
+
+        {/* LANDING PAGE  */}
+        <Route path="/publishing-a-book" element={<PublishingAbook />} />
+        <Route path="/book-publishing" element={<AbookPublishing />} />
 
         {/* 404 */}
         <Route path="*" element={<NotFound />} />

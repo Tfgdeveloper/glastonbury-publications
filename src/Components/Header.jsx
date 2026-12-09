@@ -81,6 +81,7 @@ const NAV_MENUS = [
 
 const NAV_LINKS2 = [
   { to: "/2026-catalogue", label: "2026 Catalogue" },
+  { to: "https://blogs.glastonburypublications.com/", label: "Blogs", external: true },
   { to: "/contact", label: "Contact Us" },
 ];
 
@@ -146,9 +147,8 @@ function DropdownMenu({ id, open, width, items, onItemClick, variant }) {
               key={item.to}
               className={
                 isDesktop
-                  ? `${dropdownItemClass} ${i === 0 ? "rounded-t-xl" : ""} ${
-                      i === items.length - 1 ? "rounded-b-xl" : ""
-                    }`
+                  ? `${dropdownItemClass} ${i === 0 ? "rounded-t-xl" : ""} ${i === items.length - 1 ? "rounded-b-xl" : ""
+                  }`
                   : "px-3 py-2 active:bg-black/10 rounded"
               }
               style={linkStyle}
@@ -254,14 +254,26 @@ function NavLinks({ variant, onNavigate }) {
 
       {NAV_LINKS2.map((link) => (
         <li key={link.to} className={isDesktop ? undefined : "mb-1"}>
-          <Link
-            to={link.to}
-            onClick={handleLinkClick}
-            className={isDesktop ? topLinkClass : mobileTopLinkClass}
-            style={linkStyle}
-          >
-            {link.label}
-          </Link>
+          {link.external ? (
+            // External site (blog subdomain) — plain <a> so the router doesn't try to handle it.
+            <a
+              href={link.to}
+              onClick={handleLinkClick}
+              className={isDesktop ? topLinkClass : mobileTopLinkClass}
+              style={linkStyle}
+            >
+              {link.label}
+            </a>
+          ) : (
+            <Link
+              to={link.to}
+              onClick={handleLinkClick}
+              className={isDesktop ? topLinkClass : mobileTopLinkClass}
+              style={linkStyle}
+            >
+              {link.label}
+            </Link>
+          )}
         </li>
       ))}
     </ul>
